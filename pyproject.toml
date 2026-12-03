@@ -1,7 +1,7 @@
 [project]
 name = "dockerhandlermcp"
 version = "0.1.0"
-description = "MCP project for DockHandler project"
+description = "MCP server that lets Claude monitor and manage Docker containers through the DockerHandler API"
 readme = "README.md"
 authors = [
     { name = "Ossy" }
