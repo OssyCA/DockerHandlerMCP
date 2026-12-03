@@ -2,7 +2,7 @@
 
 An [MCP](https://modelcontextprotocol.io) server that lets Claude (or any MCP client) monitor and manage Docker containers through my [DockerHandler](https://github.com/OssyCA/DockerHandler) API.
 
-You can ask questions like *"which containers are running?"* or *"which container uses the most CPU?"* in plain language. Claude answers by calling the API for you.
+You can ask questions like _"which containers are running?"_ or _"which container uses the most CPU?"_ in plain language. Claude answers by calling the API for you.
 
 ```
 Claude  ──stdio──▶  DockerHandlerMCP (Python)  ──HTTPS + API key──▶  DockerHandler API (.NET 10)  ──▶  Docker
@@ -14,18 +14,18 @@ The MCP server is a thin layer. It translates tool calls into HTTP requests and 
 
 ### Tools
 
-| Tool | Endpoint | What it does |
-|---|---|---|
-| `health` | `GET /health` | Checks that the API and the Docker daemon are reachable |
-| `list_containers` | `GET /containers` | Lists all managed containers, running and stopped |
-| `get_container` | `GET /containers/{id}` | Shows details for one container |
-| `get_container_stats` | `GET /containers/{id}/stats` | Shows CPU and memory usage for one container |
-| `restart_container` | `POST /containers/{id}/restart` | Restarts a container (only after the user confirms) |
+| Tool                  | Endpoint                        | What it does                                            |
+| --------------------- | ------------------------------- | ------------------------------------------------------- |
+| `health`              | `GET /health`                   | Checks that the API and the Docker daemon are reachable |
+| `list_containers`     | `GET /containers`               | Lists all managed containers, running and stopped       |
+| `get_container`       | `GET /containers/{id}`          | Shows details for one container                         |
+| `get_container_stats` | `GET /containers/{id}/stats`    | Shows CPU and memory usage for one container            |
+| `restart_container`   | `POST /containers/{id}/restart` | Restarts a container (only after the user confirms)     |
 
 ### Prompts
 
-| Prompt | What it does |
-|---|---|
+| Prompt                       | What it does                                                                                                                                             |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `restart_heaviest_container` | Finds the running container using the most CPU and memory, shows a summary table and offers to restart it. Nothing is restarted until the user confirms. |
 
 In Claude Code, prompts show up as slash commands: `/mcp__dockerhandler__restart_heaviest_container`.
@@ -49,10 +49,10 @@ In Claude Code, prompts show up as slash commands: `/mcp__dockerhandler__restart
 
 All configuration is read from environment variables. Nothing is hardcoded.
 
-| Variable | Required | Default |
-|---|---|---|
-| `DOCKERHANDLER_API_KEY` | Yes | – (the server refuses to start without it) |
-| `DOCKERHANDLER_API_URL` | No | `http://localhost:5064` |
+| Variable                | Required | Default                                    |
+| ----------------------- | -------- | ------------------------------------------ |
+| `DOCKERHANDLER_API_KEY` | Yes      | – (the server refuses to start without it) |
+| `DOCKERHANDLER_API_URL` | No       | `http://localhost:5064`                    |
 
 On Windows you can set them for your user without the key ending up in your shell history:
 
@@ -90,7 +90,12 @@ Open **Settings → Developer → Edit Config** and add:
   "mcpServers": {
     "dockerhandler": {
       "command": "uv",
-      "args": ["--directory", "C:\\path\\to\\DockerHandlerMCP", "run", "dockerhandlermcp"]
+      "args": [
+        "--directory",
+        "C:\\path\\to\\DockerHandlerMCP",
+        "run",
+        "dockerhandlermcp"
+      ]
     }
   }
 }
@@ -107,7 +112,7 @@ docker run -d --name test-nginx --label managed-by=docker-controller nginx
 docker run -d --name test-cpu   --label managed-by=docker-controller alpine sh -c "while true; do :; done"
 ```
 
-Then ask Claude *"which containers are running?"* or run the `restart_heaviest_container` prompt.
+Then ask Claude _"which containers are running?"_ or run the `restart_heaviest_container` prompt.
 
 Clean up afterwards (`test-cpu` uses a full CPU core):
 
@@ -128,3 +133,5 @@ docker rm -f test-nginx test-cpu
 - [ ] `list_images`, `start_container`, `stop_container`
 - [ ] Tests
 - [ ] Remote access over HTTP transport (behind Caddy with OAuth), so it can be used from the Claude mobile app
+
+test
