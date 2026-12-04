@@ -64,6 +64,20 @@ def restart_container(container_id: str) -> str:
     return f"Container {container_id} was restarted."
 
 
+# TODO: Väntar på utveckling – endpointen GET /containers/{id}/logs finns inte i API:et än.
+@docker_mcp.tool
+def get_container_logs(container_id: str, tail: int = 100) -> str:
+    """Get the latest log lines from one container.
+
+    Args:
+        container_id: The container's id or name.
+        tail: How many of the latest lines to return.
+    """
+    response = client.get(f"/containers/{container_id}/logs", params={"tail": tail})
+    response.raise_for_status()
+    return response.text
+
+
 @docker_mcp.prompt
 def restart_heaviest_container() -> str:
     """Find the container using the most CPU and memory, and offer to restart it."""
